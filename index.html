@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAWAARI - Bus Tracking App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Mobile Phone Container -->
+    <div class="phone-container">
+        <!-- Hamburger Menu Overlay -->
+        <div id="hamburger-overlay" class="hamburger-overlay hidden">
+            <div class="hamburger-menu-content">
+                <div class="hamburger-header">
+                    <div class="logo-small">SAWAARI</div>
+                    <button class="close-menu-btn" id="close-menu-btn">✕</button>
+                </div>
+                <nav class="hamburger-nav">
+                    <button class="nav-item" id="driver-login-nav">
+                        <span class="nav-icon">🚌</span>
+                        <span>Driver Login</span>
+                    </button>
+                    <button class="nav-item" id="theme-toggle-nav">
+                        <span class="nav-icon">🌙</span>
+                        <span id="theme-text">Dark Mode</span>
+                    </button>
+                    <button class="nav-item" id="support-nav">
+                        <span class="nav-icon">💬</span>
+                        <span>Support</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Profile Sidebar -->
+        <div id="profile-sidebar" class="profile-sidebar hidden">
+            <div class="profile-sidebar-content">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="profile-name">Rahul Kumar</div>
+                        <div class="profile-phone" id="profile-phone">+91 9876543210</div>
+                    </div>
+                </div>
+                
+                <div class="bus-numbers">
+                    <h4>Your Buses</h4>
+                    <div class="bus-chips">
+                        <span class="bus-chip">81</span>
+                        <span class="bus-chip">DN4</span>
+                    </div>
+                </div>
+
+                <nav class="profile-nav">
+                    <button class="profile-nav-item" id="manage-favorites">
+                        <span class="profile-nav-icon">⭐</span>
+                        <span>Manage Favorites</span>
+                    </button>
+                    <button class="profile-nav-item" id="theme-settings">
+                        <span class="profile-nav-icon">🎨</span>
+                        <span>Theme</span>
+                    </button>
+                    <button class="profile-nav-item" id="sos-button">
+                        <span class="profile-nav-icon">🆘</span>
+                        <span>SOS</span>
+                    </button>
+                    <button class="profile-nav-item" id="help-support">
+                        <span class="profile-nav-icon">❓</span>
+                        <span>Help & Support</span>
+                    </button>
+                    <button class="profile-nav-item" id="settings-button">
+                        <span class="profile-nav-icon">⚙️</span>
+                        <span>Settings</span>
+                    </button>
+                </nav>
+
+                <button class="back-to-buses-btn" id="back-to-buses-btn">← Back to Buses</button>
+            </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-header">
+                <button class="hamburger-btn" id="hamburger-btn-main">☰</button>
+                <div class="tagline">Your Journey, Your Way</div>
+            </div>
+            
+            <div class="welcome-content">
+                <div class="logo-container">
+                    <div class="sawaari-logo">
+                        <div class="logo-icon">🚌</div>
+                        <div class="logo-text">SAWAARI</div>
+                    </div>
+                </div>
+                
+                <div class="welcome-greeting">
+                    <h2>Hi! Welcome</h2>
+                    <p>Enter your mobile number to continue</p>
+                </div>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Mobile Number</label>
+                        <input type="tel" class="form-control" id="phone-number" placeholder="+91 Enter your number" maxlength="13" autocomplete="tel">
+                    </div>
+                    
+                    <button class="btn btn--primary btn--full-width" id="send-otp-btn" type="button">Send OTP</button>
+                    
+                    <div class="remember-section">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="remember-me">
+                            <span class="checkmark"></span>
+                            <span>Remember Me</span>
+                        </label>
+                    </div>
+                    
+                    <div class="auth-links">
+                        <p class="signup-link">Don't have an account? <a href="#" id="signup-link">Sign Up</a></p>
+                        <button class="btn btn--outline btn--full-width" id="guest-login-btn" type="button">Login as Guest!</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="welcome-footer">
+                <p>SAWAARI: Empowering Your Commute, Together</p>
+            </div>
+        </div>
+
+        <!-- OTP Verification Screen -->
+        <div id="otp-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" id="otp-back-btn">←</button>
+                <h3>Verify OTP</h3>
+            </div>
+            
+            <div class="content">
+                <div class="otp-info">
+                    <p>We've sent a 4-digit OTP to</p>
+                    <p class="phone-display" id="phone-display">+91 98765 43210</p>
+                </div>
+                
+                <div class="otp-input-container">
+                    <input type="text" class="otp-digit" maxlength="1" id="otp-1" autocomplete="one-time-code">
+                    <input type="text" class="otp-digit" maxlength="1" id="otp-2" autocomplete="one-time-code">
+                    <input type="text" class="otp-digit" maxlength="1" id="otp-3" autocomplete="one-time-code">
+                    <input type="text" class="otp-digit" maxlength="1" id="otp-4" autocomplete="one-time-code">
+                </div>
+                
+                <button class="btn btn--primary btn--full-width" id="verify-otp-btn" type="button">Verify OTP</button>
+                
+                <div class="resend-section">
+                    <p>Didn't receive OTP? <a href="#" id="resend-otp">Resend</a></p>
+                    <div class="timer" id="resend-timer">Resend in 30s</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Screen -->
+        <div id="search-screen" class="screen">
+            <div class="header">
+                <button class="profile-icon" id="profile-icon" aria-label="Open Profile Menu">👤</button>
+                <div class="sawaari-logo-small">
+                    <span class="logo-icon-small">🚌</span>
+                    <span>SAWAARI</span>
+                </div>
+                <button class="hamburger-btn" id="hamburger-btn-search">☰</button>
+            </div>
+            
+            <div class="content">
+                <div class="welcome-back">
+                    <h3>Find Your Route</h3>
+                    <p>Where would you like to go today?</p>
+                </div>
+                
+                <!-- Traffic Status Overview -->
+                <div class="traffic-overview">
+                    <h4>🚦 Current Traffic Status</h4>
+                    <div class="traffic-cards">
+                        <div class="traffic-card moderate">
+                            <div class="traffic-icon">🟡</div>
+                            <div class="traffic-info">
+                                <span class="traffic-route">Barasat → Barrackpore</span>
+                                <span class="traffic-status">Moderate Traffic</span>
+                                <span class="traffic-delay">+4mins delay</span>
+                            </div>
+                        </div>
+                        <div class="traffic-card light">
+                            <div class="traffic-icon">🟢</div>
+                            <div class="traffic-info">
+                                <span class="traffic-route">Chapadali → New Town</span>
+                                <span class="traffic-status">Light Traffic</span>
+                                <span class="traffic-delay">+5mins delay</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="search-section">
+                    <div class="form-group">
+                        <label class="form-label">Destination</label>
+                        <input type="text" class="form-control" id="destination-search" placeholder="Where are you going?" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bus Number (Optional)</label>
+                        <input type="text" class="form-control" id="bus-search" placeholder="Enter bus number" autocomplete="off">
+                    </div>
+                    <button class="btn btn--primary btn--full-width" id="search-route-btn" type="button">🔍 Search Routes with Traffic</button>
+                </div>
+
+                <div class="favorites-section">
+                    <h4>⭐ Favorite Routes</h4>
+                    <div class="favorites-list" id="favorites-list">
+                        <div class="favorite-item" data-route="Barasat → Barrackpore">
+                            <div class="favorite-route">
+                                <span class="route-name">Barasat → Barrackpore</span>
+                                <div class="route-meta">
+                                    <span class="traffic-indicator moderate">🟡 Moderate</span>
+                                    <span class="eta-indicator">ETA: 22mins</span>
+                                </div>
+                            </div>
+                            <div class="bus-number">81</div>
+                        </div>
+                        <div class="favorite-item" data-route="Chapadali → New Town">
+                            <div class="favorite-route">
+                                <span class="route-name">Chapadali → New Town</span>
+                                <div class="route-meta">
+                                    <span class="traffic-indicator light">🟢 Light</span>
+                                    <span class="eta-indicator">ETA: 25mins</span>
+                                </div>
+                            </div>
+                            <div class="bus-number">DN4</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="btn btn--secondary" id="track-live-btn" type="button">🚌 Track Live Bus</button>
+                    <button class="btn btn--outline" id="traffic-alerts-btn" type="button">🚨 Traffic Alerts</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Route Details Screen -->
+        <div id="route-details-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" id="route-back-btn">←</button>
+                <h3>Route Details</h3>
+            </div>
+            
+            <div class="content">
+                <div class="route-info" id="route-info">
+                    <!-- Route info will be populated by JS -->
+                </div>
+
+                <div class="traffic-analysis">
+                    <h4>📊 Traffic Analysis</h4>
+                    <div class="traffic-prediction-card" id="traffic-prediction">
+                        <!-- Traffic prediction will be populated by JS -->
+                    </div>
+                </div>
+
+                <div class="alternative-routes" id="alternative-routes">
+                    <h4>🛤️ Alternative Routes</h4>
+                    <!-- Alternative routes will be populated by JS -->
+                </div>
+
+                <div class="stops-list" id="stops-list">
+                    <!-- Stops will be populated by JS -->
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn--primary" id="track-live-details-btn" type="button">🔴 Track Live</button>
+                    <button class="btn btn--secondary" id="add-feedback-btn" type="button">💬 Add Feedback</button>
+                </div>
+
+                <div class="comments-section" id="comments-section">
+                    <h4>Recent Comments</h4>
+                    <div class="comments-list" id="comments-list">
+                        <!-- Comments will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Screen -->
+        <div id="feedback-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" id="feedback-back-btn">←</button>
+                <h3>Share Your Experience</h3>
+            </div>
+            
+            <div class="content">
+                <div class="rating-section">
+                    <h4>Rate Your Experience</h4>
+                    <div class="stars" id="rating-stars">
+                        <span class="star" data-rating="1">⭐</span>
+                        <span class="star" data-rating="2">⭐</span>
+                        <span class="star" data-rating="3">⭐</span>
+                        <span class="star" data-rating="4">⭐</span>
+                        <span class="star" data-rating="5">⭐</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Comments</label>
+                    <textarea class="form-control" id="feedback-comment" rows="4" placeholder="Share your experience..." autocomplete="off"></textarea>
+                </div>
+
+                <div class="quick-feedback">
+                    <h4>Quick Feedback</h4>
+                    <div class="feedback-tags">
+                        <button class="tag-btn" data-tag="clean" type="button">✨ Clean</button>
+                        <button class="tag-btn" data-tag="crowded" type="button">👥 Crowded</button>
+                        <button class="tag-btn" data-tag="on-time" type="button">⏰ On Time</button>
+                        <button class="tag-btn" data-tag="safe" type="button">🛡️ Safe</button>
+                        <button class="tag-btn" data-tag="traffic-affected" type="button">🚦 Traffic Affected</button>
+                    </div>
+                </div>
+
+                <button class="btn btn--primary btn--full-width" id="submit-feedback-btn" type="button">Submit Feedback</button>
+
+                <div class="incentive-program" id="incentive-program">
+                    <!-- Incentive program info will be populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Driver Login Screen -->
+        <div id="driver-login-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" id="driver-back-btn">←</button>
+                <h3>Driver Login</h3>
+            </div>
+            
+            <div class="content">
+                <div class="driver-welcome">
+                    <div class="driver-icon">🚌</div>
+                    <h3>Welcome Driver</h3>
+                    <p>Please enter your credentials to continue</p>
+                </div>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Bus Number</label>
+                        <input type="text" class="form-control" id="driver-bus-number" placeholder="Enter your bus number" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Driver ID</label>
+                        <input type="text" class="form-control" id="driver-id" placeholder="Enter your driver ID" autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="driver-password" placeholder="Enter password" autocomplete="current-password">
+                    </div>
+                    
+                    <button class="btn btn--primary btn--full-width" id="driver-login-btn" type="button">Login as Driver</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Traffic Alerts Modal -->
+        <div id="traffic-modal" class="modal hidden">
+            <div class="modal-content traffic-modal-content">
+                <div class="modal-header">
+                    <h3>🚨 Traffic Alerts</h3>
+                    <button class="modal-close-btn" id="traffic-modal-close">✕</button>
+                </div>
+                <div class="traffic-alerts-list">
+                    <div class="traffic-alert warning">
+                        <div class="alert-icon">⚠️</div>
+                        <div class="alert-content">
+                            <div class="alert-title">Heavy Traffic Expected</div>
+                            <div class="alert-description">Barasat → Barrackpore route will have heavy traffic in the next hour (17:00-18:00). Consider alternative routes.</div>
+                            <div class="alert-time">Predicted for 17:00 - 18:00</div>
+                        </div>
+                    </div>
+                    <div class="traffic-alert info">
+                        <div class="alert-icon">ℹ️</div>
+                        <div class="alert-content">
+                            <div class="alert-title">Optimal Travel Time</div>
+                            <div class="alert-description">Best time to travel: 10:00-16:00 for minimal traffic delays.</div>
+                            <div class="alert-time">Updated 2 mins ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Success! 🎉</h3>
+                <p id="success-message"></p>
+                <button class="btn btn--primary" id="modal-close-btn" type="button">Continue</button>
+            </div>
+        </div>
+
+        <!-- SOS Modal -->
+        <div id="sos-modal" class="modal hidden">
+            <div class="modal-content sos-modal-content">
+                <div class="sos-header">
+                    <h3>🆘 Emergency SOS</h3>
+                    <button class="modal-close-btn" id="sos-modal-close">✕</button>
+                </div>
+                <div class="sos-content">
+                    <p>Emergency services and contacts:</p>
+                    <div class="emergency-contacts">
+                        <button class="emergency-btn" id="call-police">🚔 Police (100)</button>
+                        <button class="emergency-btn" id="call-ambulance">🚑 Ambulance (108)</button>
+                        <button class="emergency-btn" id="call-fire">🚒 Fire (101)</button>
+                        <button class="emergency-btn" id="share-location">📍 Share Location</button>
+                    </div>
+                    <div class="sos-message">
+                        <p><strong>Your location will be shared with emergency services.</strong></p>
+                        <p>Current Location: Near Barasat Station</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">
+            <span id="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
