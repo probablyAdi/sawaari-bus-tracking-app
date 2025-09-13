@@ -110,7 +110,8 @@ python -m http.server 8000
 ## 📄 License
 MIT License - Built for Smart India Hackathon 2025
 
----
+---<img width="1024" height="1024" alt="logo" src="https://github.com/user-attachments/assets/48243341-b318-4d10-81d5-d36d396fd602" />
+
 
 **Made with ❤️ for India's Smart Cities**
 
