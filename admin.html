@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAWAARI Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%234CAF50'/><text x='50' y='60' text-anchor='middle' fill='white' font-size='30'>🚌</text></svg>">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <h1>🚌 SAWAARI Admin Dashboard</h1>
+                <div class="header-subtitle">Transport Authority Control Panel</div>
+            </div>
+            <div class="header-right">
+                <div class="admin-user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <span class="user-name">Transport Officer</span>
+                        <span class="user-role">Admin</span>
+                    </div>
+                </div>
+                <button class="logout-btn">
+                    <span class="logout-icon">🚪</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <div class="dashboard-grid">
+            <!-- Statistics Cards Section -->
+            <section class="stats-section">
+                <div class="section-title">
+                    <h2>📊 System Overview</h2>
+                    <div class="refresh-indicator" id="refresh-indicator">
+                        <span class="refresh-dot"></span>
+                        <span>Live Updates</span>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card total-buses">
+                        <div class="stat-icon">🚌</div>
+                        <div class="stat-content">
+                            <h3 id="total-buses">0</h3>
+                            <p>Total Buses</p>
+                            <span class="stat-change">+2 this week</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card active-buses">
+                        <div class="stat-icon">🔴</div>
+                        <div class="stat-content">
+                            <h3 id="active-buses">0</h3>
+                            <p>Live Tracking</p>
+                            <span class="stat-change">Real-time</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card total-users">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <h3 id="total-users">1,247</h3>
+                            <p>App Users</p>
+                            <span class="stat-change">+15 today</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card avg-rating">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-content">
+                            <h3 id="avg-rating">4.6</h3>
+                            <p>Average Rating</p>
+                            <span class="stat-change">+0.2 this month</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Bus Tracking Section -->
+            <section class="live-tracking-section">
+                <div class="section-header">
+                    <h2>🗺️ Live Bus Tracking</h2>
+                    <div class="section-actions">
+                        <button class="action-btn secondary" onclick="refreshBusData()">
+                            <span>🔄</span> Refresh
+                        </button>
+                        <button class="action-btn primary" onclick="exportBusData()">
+                            <span>📊</span> Export Data
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="tracking-container">
+                    <div id="admin-live-buses" class="admin-buses-grid">
+                        <div class="loading-spinner">
+                            <div class="spinner"></div>
+                            <p>Loading live bus data...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Feedback Section -->
+            <section class="feedback-section">
+                <div class="section-header">
+                    <h2>💬 Recent User Feedback</h2>
+                    <div class="feedback-filter">
+                        <select id="feedback-filter">
+                            <option value="all">All Feedback</option>
+                            <option value="5">5 Stars Only</option>
+                            <option value="1">Issues Only</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="feedback-container">
+                    <div class="feedback-list" id="recent-feedback">
+                        <div class="feedback-item excellent">
+                            <div class="feedback-header">
+                                <div class="user-info">
+                                    <strong>Rahul Kumar</strong>
+                                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                <div class="feedback-meta">
+                                    <span class="time">2 mins ago</span>
+                                    <span class="bus-info">Bus 81</span>
+                                </div>
+                            </div>
+                            <p class="feedback-text">Bus arrived exactly on time! Driver was very helpful and bus was clean. Great service!</p>
+                            <div class="feedback-route">Route: Barasat → Barrackpore</div>
+                        </div>
+                        
+                        <div class="feedback-item good">
+                            <div class="feedback-header">
+                                <div class="user-info">
+                                    <strong>Priya Das</strong>
+                                    <span class="rating">⭐⭐⭐⭐</span>
+                                </div>
+                                <div class="feedback-meta">
+                                    <span class="time">15 mins ago</span>
+                                    <span class="bus-info">Bus DN4</span>
+                                </div>
+                            </div>
+                            <p class="feedback-text">Slight delay due to traffic but driver kept passengers informed. Appreciated the communication.</p>
+                            <div class="feedback-route">Route: Chapadali → New Town</div>
+                        </div>
+                        
+                        <div class="feedback-item issue">
+                            <div class="feedback-header">
+                                <div class="user-info">
+                                    <strong>Amit Roy</strong>
+                                    <span class="rating">⭐⭐</span>
+                                </div>
+                                <div class="feedback-meta">
+                                    <span class="time">1 hour ago</span>
+                                    <span class="bus-info">Bus 45</span>
+                                </div>
+                            </div>
+                            <p class="feedback-text">Bus was overcrowded during peak hours. Need better crowd management.</p>
+                            <div class="feedback-route">Route: Saltlake → Howrah</div>
+                            <div class="feedback-actions">
+                                <button class="action-btn small">📞 Contact Driver</button>
+                                <button class="action-btn small">📝 Add Note</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Route Analytics Section -->
+            <section class="analytics-section">
+                <div class="section-header">
+                    <h2>📈 Route Performance Analytics</h2>
+                    <div class="time-filter">
+                        <select id="analytics-period">
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="analytics-container">
+                    <div class="route-stats-grid">
+                        <div class="route-card">
+                            <div class="route-header">
+                                <h4>Barasat → Barrackpore</h4>
+                                <div class="route-status good">🟢 Performing Well</div>
+                            </div>
+                            <div class="route-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Avg Delay:</span>
+                                    <span class="metric-value">4.2 mins</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Daily Passengers:</span>
+                                    <span class="metric-value">320</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Rating:</span>
+                                    <span class="metric-value">4.5⭐</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Buses Active:</span>
+                                    <span class="metric-value">3 buses</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="route-card">
+                            <div class="route-header">
+                                <h4>Chapadali → New Town</h4>
+                                <div class="route-status excellent">🟢 Excellent</div>
+                            </div>
+                            <div class="route-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Avg Delay:</span>
+                                    <span class="metric-value">2.8 mins</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Daily Passengers:</span>
+                                    <span class="metric-value">180</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Rating:</span>
+                                    <span class="metric-value">4.7⭐</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Buses Active:</span>
+                                    <span class="metric-value">2 buses</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="route-card">
+                            <div class="route-header">
+                                <h4>Saltlake → Howrah</h4>
+                                <div class="route-status warning">🟡 Needs Attention</div>
+                            </div>
+                            <div class="route-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Avg Delay:</span>
+                                    <span class="metric-value warning">8.5 mins</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Daily Passengers:</span>
+                                    <span class="metric-value">450</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Rating:</span>
+                                    <span class="metric-value warning">3.8⭐</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Buses Active:</span>
+                                    <span class="metric-value">1 bus</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Alerts Section -->
+            <section class="alerts-section">
+                <div class="section-header">
+                    <h2>🚨 Emergency Alerts & Notifications</h2>
+                    <div class="alert-actions">
+                        <button class="action-btn emergency">🚨 New Alert</button>
+                        <button class="action-btn secondary">📋 View All</button>
+                    </div>
+                </div>
+                
+                <div class="alerts-container">
+                    <div id="emergency-alerts" class="alerts-list">
+                        <div class="alert-item resolved">
+                            <div class="alert-header">
+                                <div class="alert-type">
+                                    <span class="alert-icon">🚨</span>
+                                    <span class="alert-title">Emergency SOS</span>
+                                </div>
+                                <div class="alert-meta">
+                                    <span class="alert-time">45 mins ago</span>
+                                    <span class="alert-status resolved">✅ Resolved</span>
+                                </div>
+                            </div>
+                            <div class="alert-content">
+                                <p>Emergency signal received from Bus 81. Passenger assistance provided. Issue resolved successfully.</p>
+                                <div class="alert-details">
+                                    <span>Location: Near Barasat Station</span>
+                                    <span>Response Time: 3 minutes</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert-item pending">
+                            <div class="alert-header">
+                                <div class="alert-type">
+                                    <span class="alert-icon">⚠️</span>
+                                    <span class="alert-title">Traffic Delay</span>
+                                </div>
+                                <div class="alert-meta">
+                                    <span class="alert-time">2 mins ago</span>
+                                    <span class="alert-status pending">⏳ Monitoring</span>
+                                </div>
+                            </div>
+                            <div class="alert-content">
+                                <p>Heavy traffic reported on Barasat-Barrackpore route. Multiple buses experiencing 10+ minute delays.</p>
+                                <div class="alert-details">
+                                    <span>Affected Buses: 81, 82, 83</span>
+                                    <span>Expected Duration: 30 minutes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Quick Action Panel -->
+        <div class="quick-actions-panel">
+            <button class="quick-action" onclick="broadcastMessage()">
+                <span class="action-icon">📢</span>
+                <span class="action-text">Broadcast</span>
+            </button>
+            <button class="quick-action" onclick="generateReport()">
+                <span class="action-icon">📊</span>
+                <span class="action-text">Generate Report</span>
+            </button>
+            <button class="quick-action" onclick="systemSettings()">
+                <span class="action-icon">⚙️</span>
+                <span class="action-text">Settings</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
